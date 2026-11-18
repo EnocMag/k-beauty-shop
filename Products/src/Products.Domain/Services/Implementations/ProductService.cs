@@ -70,8 +70,12 @@ public class ProductService(
         UploadProductImagesCommand input,
         CancellationToken cancellationToken)
     {
+        if (input.ProductId <= 0)
+            return Result<IReadOnlyList<ProductImage>>.Fail(
+                "The product ID must be greater than zero.",
+                HttpStatusCode.BadRequest);
 
-        if (input.Images == null)
+        if (input.Images == null || input.Images.Count == 0)
             return Result<IReadOnlyList<ProductImage>>.Fail(
                 "You must provide at least one image.",
                 HttpStatusCode.BadRequest);
